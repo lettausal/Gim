@@ -1,0 +1,130 @@
+rubric from jim and my conversation, my comments are next to it and tagged with \\
+
+x [1] drop command \\ inventory accessible
+_ [1] wait command (time passes) 
+x [2] me command (player status) - including "reputation" \\ inventory accessible, displays reputation which can go from -4 --> 4
+x [2] bigger world (more than 4 rooms) \\ 6 main floors, three of which made of several smaller rooms, only one room is visible at a time
+x [2] limited inventory \\ inventory caps at 8
+_ [2] inspect items \\ kind of
+
+_ [2] weapons in fights \\ each hat (picked early on), changes what attacks you do and how they impact your reputation
+_ [2] armor in fights \\ see above
+_ [2] monsters appear as time goes on
+x [2] victory condition \\ get to the end, depending on your reputation you get different endinggs
+_ [2] healing items
+_ [2] locked items with keys \\ rooms are locked with keys or guarded by other npcs that need to be appeased
+x [2] locked rooms with keys - "colors"  \\ if gim is the right color he can pass through gates
+_ [2] container items that hold items
+x [2] combinable items (stacking) - "gift" \\ stick bundle
+_ [2] regenerating items
+
+x [3] random world \\ rooms rotate on spawn randomly
+x [3] loot resulting from monster defeat \\ monsters can be "defeated" by killing, appeasing, or convincing them, they drop color items
+_ [3] events randomly happening or with time passing
+
+x [3] special room that affects player or monster - "color room" \\ color rooms (forest, space) allow gim to change colorr
+_ [3] complex rooms that change in some way
+_ [3] other characteristics/attributes of player (beyond health) \\ full appearance change, starburst skin, which also changes behaviors and dialogue styles
+
+o [4] helper character ("the crab") \\ first room/gim's room has 4 starter characters that explain each thing
+_ [4] currency
+_ [4] leveling up the player in some way
+
+_ [4] crafting of other items \\ several items are combinable and necessary to pass a level's quest 
+_ [4] magic \\ wizard gim casts fireball
+o [4] interaction with characters \\ there are in depth character interactions  that very based on each 
+
+_ [4] changing of rooms \\ not sure what this means, i feel like i outline earlier
+x [10] GUI \\ full graphics, characters, all of the everything, there's a title screen, a pause menu, an inventory menu, all, yay!
+
+x [8] saving/restoring \\ save/restore is fully functional, there are three save slots, there's also a "restart level" button in case you break something
+x [4] sound with volume control \\ there's music and there's a volume control
+
+other features i feel like noting:
+- quest menu to guide player
+- alternative endings
+- 7 different skins of gim (one themed after my cat) which alters all of his behaviors and how each action impacts his reputation
+- there's a skin picker menu in the house
+- there's some cutscene/animationy stuff
+- gim changes color !
+
+my process:
+truthfully, my progress documentation was very messy because i convinced myself i understood how i was supposed to document and i didn't. i made an initial planning document that just outlined my workflow and documented versioning for the beta. 
+
+beta versioning
+1.0.0
+main.py, ui.py, ocean_builder.py, forest_builder.py, space_builder.py, room.py created
+Libraries needed identified
+Pygame mechanisms identified and listed (physical whiteboard, photo lost)
+Asset folders with subfolders created
+Assets created (creative credits leigh, eddie, sal)
+1.0.5
+Map structuring and generation of ocean
+Gim implementation walking
+Inventory in list form on rectangle
+Mosaicing of background
+1.1
+Mouse insertion
+Lock insertion
+Coral barrier insertion
+Switch insertion
+Submarine insertion
+Carry function
+1.1.1
+Coral cloning to make fit better (sprite fix needed)
+Layering of gim colors and mechanisms (rather than individual sprites)
+1.2
+Clone basis for ocean → forest
+Forest gim layout
+Stick pile
+Pounce amendment
+1.3
+Layout fix
+Bird introduction
+Berry bushes
+Berries
+music
+1.3.1
+Bush fix (sprite fix needed)
+Contrast fix
+1.4
+Inventory fix to include drop
+Layout fix (again)
+Reputation stars inserted
+Pause menu
+1.5
+Duplicate forest w/ refinements → space
+Layout amendment
+Rummage square
+Save, load, controls
+Inventory reformat
+1.6
+Introduction of the interims
+Add in Gim’s starting room
+Refine control and add volume slider
+1.7
+Added in main menu (shit version)
+Added in the terrarium path
+Added in Gom’s room
+Inventory reformat
+1.7.1
+Collision fix in the terrarium
+Dialogue fixes 1
+Prevention of dropping key items
+Inventory reformat (limit, collisions)
+1.8
+Refined main menu (“bastardized Cooking Mama core”)
+Ending tweaks
+Quit to title
+Quit game 
+
+
+i reviewed with jim after beta to come up with tweaks i should make, which i outlined in this list. i did not document further as i was working off of a checklist of each change that was needed to be made.
+
+see page 15 forward for the alpha goals and process notes https://docs.google.com/document/d/1726xZiMBM0qlxR-14ETHJ7rpekBdqdYNWJ9v2IcznTw/edit?usp=sharing
+
+the above document is actually the entire process document. i recognise my procedure is pretty lacking, that's mostly because i was very focused on maintaining a quality of work in my documents in a way that made sense to me. i assumed my documentation would work like the previous projects. i was wrong. another thing that played a role here is that i (and i'm not really joking) did most of the programming across four days, in big batches, because i would write out code or mechanisms or something on my whiteboard and just go from there. this was also due to the fact that i really wanted graphics done before i programmed, to the best of my ability, because placeholders drive me crazy.
+
+i think i did very well on the actual product of this assignment. i taught myself a lot by referencing pygame examples. i got back into drawing. i got back into music synth. i worked with a bunch of my friends to make something i think we're all pretty proud of. even if it might not be super in line with the grading scheme, this is something i'm proud of, and that's what really matters to me. 
+
+
