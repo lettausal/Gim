@@ -1,9 +1,13 @@
-name: Build Windows & macOS
+name: Build & Release Windows & macOS
 
 on:
   push:
-    branches: [ main ]
-  workflow_dispatch:
+    tags:
+      - 'v*' # Triggers automatically when you push a version tag like v1.0
+  workflow_dispatch: # Also lets you click "Run workflow" manually anytime
+
+permissions:
+  contents: write # Allows GitHub Actions to create a Release
 
 jobs:
   build-windows:
@@ -23,8 +27,7 @@ jobs:
       - name: Build Windows .exe
         run: |
           pyinstaller --onefile --windowed --add-data "assets;assets" --icon="assets\game\GIMgame.png" --name="GimGame" main.py
-      - name: Upload Windows .exe
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: GimGame-Windows
           path: Gim/dist/GimGame.exe
@@ -50,8 +53,25 @@ jobs:
         run: |
           cd dist
           zip -r GimGame-macOS.zip GimGame.app
-      - name: Upload macOS .app
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: GimGame-macOS
           path: Gim/dist/GimGame-macOS.zip
+
+  publish-release:
+    needs: [build-windows, build-mac]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name == 'main' && format('v1.0.{0}', github.run_number) || github.ref_name }}
+          name: GimGame ${{ github.ref_name == 'main' && format('v1.0.{0}', github.run_number) || github.ref_name }}
+          files: |
+            artifacts/GimGame-Windows/GimGame.exe
+            artifacts/GimGame-macOS/GimGame-macOS.zip
