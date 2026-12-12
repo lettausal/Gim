@@ -1,0 +1,57 @@
+name: Build Windows & macOS
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: ./Gim
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller pillow pygame
+      - name: Build Windows .exe
+        run: |
+          pyinstaller --onefile --windowed --add-data "assets;assets" --icon="assets\game\GIMgame.png" --name="GimGame" main.py
+      - name: Upload Windows .exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: GimGame-Windows
+          path: Gim/dist/GimGame.exe
+
+  build-mac:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: ./Gim
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller pillow pygame
+      - name: Build macOS .app
+        run: |
+          pyinstaller --windowed --add-data "assets:assets" --icon="assets/game/GIMgame.png" --name="GimGame" main.py
+      - name: Zip macOS .app
+        run: |
+          cd dist
+          zip -r GimGame-macOS.zip GimGame.app
+      - name: Upload macOS .app
+        uses: actions/upload-artifact@v4
+        with:
+          name: GimGame-macOS
+          path: Gim/dist/GimGame-macOS.zip
